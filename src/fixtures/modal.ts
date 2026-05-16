@@ -1,0 +1,70 @@
+import type { FigmaNode } from "../types/figma.js";
+
+export const modalFixture: FigmaNode = {
+  id: "3:1",
+  name: "Settings Modal",
+  type: "FRAME",
+  layoutMode: "VERTICAL",
+  itemSpacing: 20,
+  paddingTop: 32,
+  paddingRight: 32,
+  paddingBottom: 32,
+  paddingLeft: 32,
+  cornerRadius: 24,
+  absoluteBoundingBox: { x: 160, y: 120, width: 420, height: 300 },
+  children: [
+    {
+      id: "3:2",
+      name: "Modal Title",
+      type: "TEXT",
+      characters: "Settings",
+      style: { fontSize: 24, fontWeight: 700 },
+      absoluteBoundingBox: { x: 192, y: 152, width: 104, height: 32 },
+    },
+    {
+      id: "3:3",
+      name: "Modal Body",
+      type: "TEXT",
+      characters: "Manage account preferences.",
+      style: { fontSize: 16 },
+      absoluteBoundingBox: { x: 192, y: 204, width: 224, height: 24 },
+    },
+    {
+      id: "3:4",
+      name: "Modal Actions Wrapper",
+      type: "GROUP",
+      absoluteBoundingBox: { x: 192, y: 248, width: 356, height: 48 },
+      children: [
+        {
+          id: "3:5",
+          name: "Save Button",
+          type: "FRAME",
+          layoutMode: "HORIZONTAL",
+          paddingTop: 12,
+          paddingRight: 18,
+          paddingBottom: 12,
+          paddingLeft: 18,
+          cornerRadius: 12,
+          absoluteBoundingBox: { x: 420, y: 248, width: 128, height: 48 },
+          children: [
+            {
+              id: "3:6",
+              name: "Save Button Label",
+              type: "TEXT",
+              characters: "Save changes",
+              style: { fontSize: 16, fontWeight: 600 },
+              absoluteBoundingBox: { x: 438, y: 262, width: 92, height: 20 },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "3:7",
+      name: "Dismiss Icon",
+      type: "VECTOR",
+      visible: false,
+      absoluteBoundingBox: { x: 532, y: 144, width: 16, height: 16 },
+    },
+  ],
+};

@@ -1,0 +1,62 @@
+import type { FigmaNode } from "../types/figma.js";
+
+export const navbarFixture: FigmaNode = {
+  id: "2:1",
+  name: "Main Navigation",
+  type: "FRAME",
+  layoutMode: "HORIZONTAL",
+  itemSpacing: 32,
+  paddingTop: 16,
+  paddingRight: 24,
+  paddingBottom: 16,
+  paddingLeft: 24,
+  absoluteBoundingBox: { x: 0, y: 0, width: 720, height: 72 },
+  children: [
+    {
+      id: "2:2",
+      name: "Brand Title",
+      type: "TEXT",
+      characters: "Distiller",
+      style: { fontSize: 22, fontWeight: 700 },
+      absoluteBoundingBox: { x: 24, y: 21, width: 96, height: 30 },
+    },
+    {
+      id: "2:3",
+      name: "Nav Home",
+      type: "TEXT",
+      characters: "Home",
+      style: { fontSize: 16 },
+      absoluteBoundingBox: { x: 152, y: 25, width: 44, height: 22 },
+    },
+    {
+      id: "2:4",
+      name: "Nav Docs",
+      type: "TEXT",
+      characters: "Docs",
+      style: { fontSize: 16 },
+      absoluteBoundingBox: { x: 228, y: 25, width: 40, height: 22 },
+    },
+    {
+      id: "2:5",
+      name: "Nav CTA Button",
+      type: "FRAME",
+      layoutMode: "HORIZONTAL",
+      paddingTop: 8,
+      paddingRight: 14,
+      paddingBottom: 8,
+      paddingLeft: 14,
+      cornerRadius: 10,
+      absoluteBoundingBox: { x: 600, y: 16, width: 96, height: 40 },
+      children: [
+        {
+          id: "2:6",
+          name: "Button Label",
+          type: "TEXT",
+          characters: "Start",
+          style: { fontSize: 15, fontWeight: 600 },
+          absoluteBoundingBox: { x: 628, y: 25, width: 40, height: 20 },
+        },
+      ],
+    },
+  ],
+};

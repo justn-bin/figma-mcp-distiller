@@ -1,0 +1,62 @@
+import type { FigmaNode } from "../types/figma.js";
+
+export const productCardFixture: FigmaNode = {
+  id: "4:1",
+  name: "Product Card",
+  type: "FRAME",
+  layoutMode: "VERTICAL",
+  itemSpacing: 12,
+  paddingTop: 16,
+  paddingRight: 16,
+  paddingBottom: 16,
+  paddingLeft: 16,
+  cornerRadius: 18,
+  absoluteBoundingBox: { x: 0, y: 0, width: 240, height: 320 },
+  children: [
+    {
+      id: "4:2",
+      name: "Product Image",
+      type: "RECTANGLE",
+      cornerRadius: 14,
+      absoluteBoundingBox: { x: 16, y: 16, width: 208, height: 160 },
+    },
+    {
+      id: "4:3",
+      name: "Product Title",
+      type: "TEXT",
+      characters: "Noise Filter",
+      style: { fontSize: 20, fontWeight: 700 },
+      absoluteBoundingBox: { x: 16, y: 188, width: 120, height: 28 },
+    },
+    {
+      id: "4:4",
+      name: "Product Price",
+      type: "TEXT",
+      characters: "$49",
+      style: { fontSize: 16, fontWeight: 600 },
+      absoluteBoundingBox: { x: 16, y: 228, width: 32, height: 22 },
+    },
+    {
+      id: "4:5",
+      name: "Add Button",
+      type: "FRAME",
+      layoutMode: "HORIZONTAL",
+      paddingTop: 10,
+      paddingRight: 16,
+      paddingBottom: 10,
+      paddingLeft: 16,
+      cornerRadius: 10,
+      absoluteBoundingBox: { x: 16, y: 264, width: 208, height: 40 },
+      children: [
+        {
+          id: "4:6",
+          name: "Button Label",
+          type: "TEXT",
+          characters: "Add to cart",
+          style: { fontSize: 15, fontWeight: 600 },
+          absoluteBoundingBox: { x: 80, y: 274, width: 80, height: 20 },
+        },
+      ],
+    },
+  ],
+};

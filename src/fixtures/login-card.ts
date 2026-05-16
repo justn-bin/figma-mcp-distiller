@@ -1,0 +1,85 @@
+import type { FigmaNode } from "../types/figma.js";
+
+export const loginCardFixture: FigmaNode = {
+  id: "1:1",
+  name: "LoginCard",
+  type: "FRAME",
+  layoutMode: "VERTICAL",
+  itemSpacing: 16,
+  paddingTop: 24,
+  paddingRight: 24,
+  paddingBottom: 24,
+  paddingLeft: 24,
+  absoluteBoundingBox: { x: 0, y: 0, width: 360, height: 280 },
+  children: [
+    {
+      id: "1:2",
+      name: "Title",
+      type: "TEXT",
+      characters: "로그인",
+      style: { fontSize: 24, fontWeight: 700 },
+      absoluteBoundingBox: { x: 24, y: 24, width: 80, height: 32 },
+    },
+    {
+      id: "1:3",
+      name: "Email Input",
+      type: "FRAME",
+      absoluteBoundingBox: { x: 24, y: 72, width: 312, height: 48 },
+      children: [
+        {
+          id: "1:4",
+          name: "Email Label",
+          type: "TEXT",
+          characters: "Email",
+          style: { fontSize: 14 },
+          absoluteBoundingBox: { x: 40, y: 86, width: 40, height: 20 },
+        },
+      ],
+    },
+    {
+      id: "1:5",
+      name: "Decorative Shadow",
+      type: "RECTANGLE",
+      visible: false,
+      absoluteBoundingBox: { x: 18, y: 18, width: 324, height: 250 },
+    },
+    {
+      id: "1:6",
+      name: "Empty Frame",
+      type: "FRAME",
+      absoluteBoundingBox: { x: 24, y: 136, width: 312, height: 1 },
+      children: [],
+    },
+    {
+      id: "1:7",
+      name: "Button Wrapper",
+      type: "GROUP",
+      absoluteBoundingBox: { x: 24, y: 136, width: 312, height: 48 },
+      children: [
+        {
+          id: "1:8",
+          name: "Submit Button",
+          type: "FRAME",
+          layoutMode: "HORIZONTAL",
+          itemSpacing: 8,
+          paddingTop: 12,
+          paddingRight: 16,
+          paddingBottom: 12,
+          paddingLeft: 16,
+          cornerRadius: 12,
+          absoluteBoundingBox: { x: 24, y: 136, width: 312, height: 48 },
+          children: [
+            {
+              id: "1:9",
+              name: "Button Label",
+              type: "TEXT",
+              characters: "로그인하기",
+              style: { fontSize: 16, fontWeight: 600 },
+              absoluteBoundingBox: { x: 136, y: 150, width: 88, height: 20 },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
