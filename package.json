@@ -1,0 +1,19 @@
+{
+  "name": "figma-mcp-distiller",
+  "version": "0.1.0",
+  "description": "Distills raw Figma node trees into compact semantic specs for AI code generation.",
+  "type": "module",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
