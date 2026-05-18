@@ -10,6 +10,7 @@ export const navbarFixture: FigmaNode = {
   paddingRight: 24,
   paddingBottom: 16,
   paddingLeft: 24,
+  fills: [{ type: "SOLID", color: { r: 1, g: 1, b: 1 } }],
   absoluteBoundingBox: { x: 0, y: 0, width: 720, height: 72 },
   children: [
     {
@@ -46,6 +47,7 @@ export const navbarFixture: FigmaNode = {
       paddingBottom: 8,
       paddingLeft: 14,
       cornerRadius: 10,
+      fills: [{ type: "SOLID", color: { r: 0, g: 0, b: 0 } }],
       absoluteBoundingBox: { x: 600, y: 16, width: 96, height: 40 },
       children: [
         {

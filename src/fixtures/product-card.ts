@@ -11,6 +11,8 @@ export const productCardFixture: FigmaNode = {
   paddingBottom: 16,
   paddingLeft: 16,
   cornerRadius: 18,
+  fills: [{ type: "SOLID", color: { r: 1, g: 1, b: 1 } }],
+  strokes: [{ type: "SOLID", color: { r: 0.9, g: 0.9, b: 0.9 } }],
   absoluteBoundingBox: { x: 0, y: 0, width: 240, height: 320 },
   children: [
     {
@@ -18,6 +20,7 @@ export const productCardFixture: FigmaNode = {
       name: "Product Image",
       type: "RECTANGLE",
       cornerRadius: 14,
+      fills: [{ type: "SOLID", color: { r: 0.2, g: 0.4, b: 0.8 } }],
       absoluteBoundingBox: { x: 16, y: 16, width: 208, height: 160 },
     },
     {

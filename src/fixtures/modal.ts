@@ -11,6 +11,7 @@ export const modalFixture: FigmaNode = {
   paddingBottom: 32,
   paddingLeft: 32,
   cornerRadius: 24,
+  fills: [{ type: "SOLID", color: { r: 1, g: 1, b: 1 } }],
   absoluteBoundingBox: { x: 160, y: 120, width: 420, height: 300 },
   children: [
     {
@@ -45,6 +46,7 @@ export const modalFixture: FigmaNode = {
           paddingBottom: 12,
           paddingLeft: 18,
           cornerRadius: 12,
+          fills: [{ type: "SOLID", color: { r: 0.1, g: 0.2, b: 0.9 } }],
           absoluteBoundingBox: { x: 420, y: 248, width: 128, height: 48 },
           children: [
             {
