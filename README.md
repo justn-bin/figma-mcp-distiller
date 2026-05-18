@@ -49,11 +49,13 @@ const prompt = toPromptReadySpec(distilled);
 
 ## Figma Input Support
 
-Use `parseFigmaInput` when input may come from different Figma surfaces:
+Use `parseFigmaInput` when input may come from Figma REST-style surfaces:
 
 - raw node: `{ id, name, type, ... }`
 - file response: `{ document }`
 - nodes response: `{ nodes: { [id]: { document } } }`
+
+Use `adaptFigmaMcpContext` for inputs that may also include Figma Desktop MCP `get_metadata` text.
 
 ```ts
 import { parseFigmaInput, distillNode } from "figma-mcp-distiller";
@@ -115,6 +117,6 @@ npm test
 
 ## Development Notes
 
-- The current MCP input schema intentionally accepts unknown `node` payloads, then normalizes them through `parseFigmaInput`.
+- The current MCP input schema intentionally accepts unknown `node` payloads, then normalizes REST-style JSON or Figma Desktop MCP metadata text through `adaptFigmaMcpContext`.
 - Token budgeting is best-effort: large leaf nodes can still exceed the requested budget and report `truncated: true`.
-- Real Figma Desktop/remote MCP payloads should be sampled before tightening validation schemas.
+- Figma Desktop MCP `get_metadata` returns XML-like text, not raw Figma REST JSON; validation should preserve that shape.
