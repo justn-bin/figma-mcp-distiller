@@ -9,7 +9,7 @@ import {
   getLayoutSummary,
 } from "./tools.js";
 import type { DistillationMode } from "../types/distilled.js";
-import type { FigmaInput } from "../figma/parser.js";
+import type { FigmaMcpContext } from "../figma/mcp-adapter.js";
 
 const modeSchema = z.enum(["compact", "balanced", "strict"]);
 const figmaInputSchema = z.unknown();
@@ -93,7 +93,7 @@ export async function startStdioServer(): Promise<void> {
 
 function toDistillerInput(input: ToolInput | BudgetToolInput) {
   return {
-    node: input.node as FigmaInput,
+    node: input.node as FigmaMcpContext,
     mode: input.mode as DistillationMode | undefined,
     maxTokens: "maxTokens" in input ? input.maxTokens : undefined,
   };

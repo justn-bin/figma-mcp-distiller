@@ -22,11 +22,12 @@ export type {
   SemanticRole,
 } from "./types/distilled.js";
 export type { FigmaApiClientOptions } from "./figma/api.js";
+export type { FigmaMcpContext } from "./figma/mcp-adapter.js";
 export type { FigmaFileResponse, FigmaInput, FigmaNodesResponse } from "./figma/parser.js";
 export type { BudgetResult } from "./distill/budget.js";
 
 export { FigmaApiClient } from "./figma/api.js";
-export { adaptFigmaMcpContext } from "./figma/mcp-adapter.js";
+export { adaptFigmaMcpContext, parseFigmaMcpMetadata } from "./figma/mcp-adapter.js";
 export { parseFigmaInput } from "./figma/parser.js";
 export { DISTILLED_SCHEMA } from "./types/distilled.js";
 export { fitToTokenBudget } from "./distill/budget.js";
