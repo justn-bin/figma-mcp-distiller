@@ -94,8 +94,8 @@ describe("distillNode", () => {
     expect(distillNode(productCardFixture).children?.map((child) => child.role)).toEqual(["image", "title", "body_text", "button"]);
   });
 
-  it("rejects declared modes that are not implemented yet", () => {
-    expect(() => distillNode(loginCardFixture, { mode: "balanced" })).toThrow("Distillation mode 'balanced' is declared but not implemented yet.");
-    expect(() => distillNode(loginCardFixture, { mode: "strict" })).toThrow("Distillation mode 'strict' is declared but not implemented yet.");
+  it("supports declared modes", () => {
+    expect(distillNode(loginCardFixture, { mode: "balanced" }).name).toBe("LoginCard");
+    expect(distillNode(loginCardFixture, { mode: "strict" }).name).toBe("LoginCard");
   });
 });

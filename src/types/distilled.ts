@@ -42,6 +42,18 @@ export interface DistilledLayout {
   };
 }
 
+export interface DistilledStyle {
+  fills?: string[];
+  strokes?: string[];
+  radius?: number;
+  typography?: {
+    fontFamily?: string;
+    fontWeight?: number;
+    fontSize?: number;
+    lineHeightPx?: number;
+  };
+}
+
 export interface DistilledNode {
   id: string;
   name: string;
@@ -49,7 +61,24 @@ export interface DistilledNode {
   role: SemanticRole;
   text?: string;
   layout?: DistilledLayout;
+  style?: DistilledStyle;
   children?: DistilledNode[];
+}
+
+export interface DesignTokenSet {
+  colors: string[];
+  spacing: number[];
+  radius: number[];
+  typography: Array<NonNullable<DistilledStyle["typography"]>>;
+}
+
+export interface CodegenBrief {
+  component: string;
+  intent: string;
+  layout: string[];
+  roles: SemanticRole[];
+  tokens: DesignTokenSet;
+  recommendations: string[];
 }
 
 export const DISTILLED_SCHEMA: DistilledSchema = {
