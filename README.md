@@ -2,6 +2,38 @@
 
 Distills raw Figma node trees and Figma API/MCP payloads into compact semantic specs for AI code generation.
 
+## Is This Usable Today?
+
+Yes, for a specific workflow: reducing Figma Desktop MCP `get_metadata` output into compact structure that an agent can reason over before code generation.
+
+This is useful when you want to:
+
+- Pull a selected Figma frame through Figma Desktop MCP.
+- Convert the XML-like `get_metadata` text into a normalized `FigmaNode` tree.
+- Distill that tree into compact JSON, layout summaries, token candidates, or prompt-ready briefs.
+- Keep LLM context smaller than raw Figma metadata.
+
+The verified path is:
+
+```text
+Figma Desktop selection
+  -> Figma Desktop MCP get_metadata
+  -> adaptFigmaMcpContext(metadataText)
+  -> distillNode(...)
+  -> getCompactNode / getLayoutSummary / getCodegenBrief
+```
+
+This has been tested against a real Figma Desktop MCP selection. See [Figma Desktop MCP Before/After Verification](docs/figma-mcp-before-after.md).
+
+What it is not yet:
+
+- Not a full Figma-to-code generator by itself.
+- Not a complete style extractor for Desktop MCP output.
+- Not a replacement for Figma MCP `get_design_context`, which can return generated code and asset URLs.
+- Not fully validated against every possible Figma Desktop MCP metadata shape.
+
+A practical way to use it is to feed `get_metadata` into this distiller first, then use the compact output as planning/context for an implementation agent. Use Figma MCP `get_screenshot` or `get_design_context` alongside it when visual fidelity or generated code/assets matter.
+
 ## What It Does
 
 `figma-mcp-distiller` turns verbose Figma node data into smaller, code-oriented representations:
@@ -56,6 +88,15 @@ Use `parseFigmaInput` when input may come from Figma REST-style surfaces:
 - nodes response: `{ nodes: { [id]: { document } } }`
 
 Use `adaptFigmaMcpContext` for inputs that may also include Figma Desktop MCP `get_metadata` text.
+
+```ts
+import { adaptFigmaMcpContext, distillNode } from "figma-mcp-distiller";
+
+const node = adaptFigmaMcpContext(figmaInputOrMcpMetadataText);
+const distilled = distillNode(node, { mode: "compact" });
+```
+
+Use `parseFigmaInput` directly when you know the input is REST-style JSON:
 
 ```ts
 import { parseFigmaInput, distillNode } from "figma-mcp-distiller";
