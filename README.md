@@ -154,7 +154,10 @@ All tools accept:
 npm run build
 npm run typecheck
 npm test
+npm run smoke:figma-mcp
 ```
+
+`npm run smoke:figma-mcp` builds the package, starts the built stdio MCP server through an MCP client, sends Figma Desktop MCP-style `get_metadata` text to the registered tools, and verifies compact/layout/codegen/budgeted outputs.
 
 ## Development Notes
 
